@@ -20,7 +20,7 @@ export const router = createRouter({
   base: import.meta.env.VITE_BASE_URL || '/',
   routes: [
     { path: '/welcome', name: 'welcome', component: Welcome, meta: { skipGuard: true } },
-    { path: '/', name: 'records', component: Records },
+    { path: '/', name: 'home', component: Records },
     { path: '/records', name: 'records', component: Records },
     { path: '/records/:exerciseId/timeline', name: 'pr-timeline', component: PRTimeline },
     { path: '/plans', name: 'workouts', component: WorkoutsList },

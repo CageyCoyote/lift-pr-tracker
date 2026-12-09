@@ -65,17 +65,16 @@ function generateShareCode(userId) {
     <div v-if="activeUser && activeUser.shareId" class="share-code-display">
       <span class="share-label">Share Code:</span>
       <span class="share-id">{{ activeUser.shareId }}</span>
-      <button
-        class="share-copy"
+      <button class="share-copy"
         :class="{ copied: shareCodeCopyStatus === 'copied', failed: shareCodeCopyStatus === 'failed' }"
-        @click="copyShareCode"
-        :aria-label="shareCodeCopyStatus === 'copied' ? 'Copied' : 'Copy share code'"
-        :title="shareCodeCopyStatus === 'copied' ? 'Copied!' : 'Copy share code'"
-      >
-        <svg v-if="shareCodeCopyStatus === 'copied'" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        @click="copyShareCode" :aria-label="shareCodeCopyStatus === 'copied' ? 'Copied' : 'Copy share code'"
+        :title="shareCodeCopyStatus === 'copied' ? 'Copied!' : 'Copy share code'">
+        <svg v-if="shareCodeCopyStatus === 'copied'" width="14" height="14" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
           <polyline points="20 6 9 17 4 12" />
         </svg>
-        <svg v-else width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <svg v-else width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+          stroke-linecap="round" stroke-linejoin="round">
           <rect x="9" y="9" width="12" height="12" rx="2" />
           <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
         </svg>
@@ -84,25 +83,23 @@ function generateShareCode(userId) {
     <div v-else class="share-code-display">
       <span class="share-label" @click="generateShareCode(userId)">
         <span class="color-accent bold-link" @click="generateShareCode(userId)">Generate</span> a share code to share {{
-          activeUser.name + "'s"}} personal records
+          activeUser.name + "'s" }} personal records
       </span>
     </div>
 
     <!-- Regenerate — locked by default so an accidental tap can't change
          a code that may already be shared with other people. -->
     <div v-if="activeUser && activeUser.shareId" class="regen-row">
-      <button
-        class="lock-toggle"
-        :class="{ unlocked: !shareCodeLocked }"
-        @click="toggleShareCodeLock"
+      <button class="lock-toggle" :class="{ unlocked: !shareCodeLocked }" @click="toggleShareCodeLock"
         :aria-label="shareCodeLocked ? 'Unlock to regenerate share code' : 'Lock regeneration'"
-        :title="shareCodeLocked ? 'Unlock to regenerate share code' : 'Lock regeneration'"
-      >
-        <svg v-if="shareCodeLocked" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        :title="shareCodeLocked ? 'Unlock to regenerate share code' : 'Lock regeneration'">
+        <svg v-if="shareCodeLocked" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <rect x="3" y="11" width="18" height="11" rx="2" />
           <path d="M7 11V7a5 5 0 0 1 10 0v4" />
         </svg>
-        <svg v-else width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <svg v-else width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+          stroke-linecap="round" stroke-linejoin="round">
           <rect x="3" y="11" width="18" height="11" rx="2" />
           <path d="M7 11V7a5 5 0 0 1 9.5-2.5" />
         </svg>
@@ -112,7 +109,8 @@ function generateShareCode(userId) {
         Locked — tap the icon to unlock regeneration.
       </p>
       <p v-else class="no-person-note lock-hint">
-        click <span class="color-accent bold-link" @click="generateShareCode(userId)">here</span> to generate a new share code.
+        click <span class="color-accent bold-link" @click="generateShareCode(userId)">here</span> to generate a new
+        share code.
         <!-- (I) <- add info icon - tap/click shows a tooltip warning users that share codes are unique and changing them requires anyone you shared PRs with to update their share code.  -->
       </p>
     </div>
@@ -145,6 +143,9 @@ function generateShareCode(userId) {
         </router-link>
       </div>
     </div>
+    <router-link to="/people" class="accent-link">
+      Manage people →
+    </router-link>
   </SettingsSection>
 </template>
 
@@ -337,6 +338,7 @@ function generateShareCode(userId) {
   align-items: center;
   gap: 8px;
   margin-top: 10px;
+  margin-bottom: 20px;
 }
 
 .lock-toggle {

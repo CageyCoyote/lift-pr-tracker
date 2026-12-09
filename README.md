@@ -248,7 +248,8 @@ Maps a **remote** person's `shareId` to a **local** `personId`, so repeat import
 Person 1 ──< Entry >── 1 Exercise (static)
 Person 1 ──< Goal  >── 1 Exercise
 Workout 1 ──< Item  >── 1 Exercise
-Person ── iconColor (settings)        Favourites ──> Exercise
+Person ── iconColor (settings)
+Favourites ──> Exercise
 Contacts: remote shareId ──> Person
 ```
 

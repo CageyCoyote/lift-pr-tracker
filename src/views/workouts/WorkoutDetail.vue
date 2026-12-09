@@ -240,10 +240,6 @@ function deleteWorkout() {
   color: var(--color-text);
 }
 
-.accent-link {
-  color: var(--color-accent);
-}
-
 .plan-list {
   list-style: none;
   margin: 16px 0 0;

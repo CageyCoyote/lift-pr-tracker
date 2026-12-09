@@ -170,6 +170,10 @@ a:focus-visible {
   padding: var(--account-btn-clearance) 16px 32px;
 }
 
+.accent-link {
+  color: var(--color-accent);
+}
+
 .eyebrow {
   font-family: var(--font-mono);
   font-size: 12px;

@@ -5,9 +5,9 @@ import { useRoute } from 'vue-router'
 const route = useRoute()
 
 const tabs = [
-  { to: '/', label: 'Records' },
+  { to: '/records', label: 'Records' },
   { to: '/plans', label: 'Plans' },
-  { to: '/people', label: 'People' },
+  // { to: '/people', label: 'People' },
   { to: '/calculators', label: 'Calc' },
   { to: '/library', label: 'Library' }
 ]
@@ -18,7 +18,7 @@ function isActive(to) {
 
 const activeIndex = computed(() => {
   const i = tabs.findIndex(t => isActive(t.to))
-  return i === -1 ? 0 : i
+  return i
 })
 </script>
 

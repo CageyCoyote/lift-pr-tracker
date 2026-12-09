@@ -16,7 +16,7 @@ function submit() {
     return
   }
   peopleStore.addPerson(trimmed, { primary: true })
-  router.replace('/')
+  router.replace('/records')
 }
 </script>
 
@@ -26,11 +26,6 @@ function submit() {
 
       <div class="logo-mark">
         <img class="logo-img" src="/icons/image.png?url" />
-        <!-- <svg width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="28" cy="28" r="26" stroke="var(--color-accent)" stroke-width="3"/>
-          <circle cx="28" cy="28" r="13" stroke="var(--color-accent)" stroke-width="2"/>
-          <rect x="25" y="6" width="6" height="44" rx="3" fill="var(--color-text)"/>
-        </svg> -->
       </div>
 
       <header class="welcome-header">
@@ -52,7 +47,7 @@ function submit() {
       </form>
 
       <p class="welcome-note">
-        You can add more people later under <strong>People</strong>.
+        You can add more people later in <strong>Perferences</strong>.
       </p>
 
     </div>
@@ -66,7 +61,8 @@ function submit() {
   align-items: center;
   justify-content: center;
   padding: 32px 24px;
-  background: #252726; /* hides the background color of the logo */
+  background: #252726;
+  /* hides the background color of the logo */
 }
 
 .welcome-content {

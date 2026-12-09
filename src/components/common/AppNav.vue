@@ -13,7 +13,7 @@ const tabs = [
 ]
 
 function isActive(to) {
-  return to === '/' ? route.path === '/' : route.path.startsWith(to)
+  return to === '/' ? route.path === '/records' : route.path.startsWith(to)
 }
 
 const activeIndex = computed(() => {
